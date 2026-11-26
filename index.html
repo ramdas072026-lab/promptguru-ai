@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PromptGuru - Best Prompt Generator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a0a;color:#fff}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #222}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-icon{width:48px;height:48px;background:#6d28d9;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.logo-text h1{font-size:30px;font-weight:900;line-height:1;color:#fff}.logo-text h1 span{color:#a78bfa}.logo-text p{font-size:12px;color:#999}
+.top-badge{background:#1a1a1a;color:#a78bfa;padding:8px 14px;border-radius:100px;font-size:12px;font-weight:800;border:1px solid #333}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
+.ai-row{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid #222;border-radius:14px;margin-bottom:10px;cursor:pointer;background:#111}.ai-row:hover{border-color:#6d28d9;background:#1a1a1a}
+.ai-logo{width:46px;height:46px;min-width:46px;border-radius:50%;object-fit:contain;background:#fff;padding:7px;border:1px solid #eee}
+.ai-row h4{font-size:15px;color:#fff}.ai-row p{font-size:12px;color:#999}
+.info{background:#111;padding:20px;border-radius:16px;border:1px solid #222}.info h3{color:#fff}.info li{list-style:none;line-height:2;font-size:14px;color:#ddd}
+#chatScreen{display:none;position:fixed;inset:0;background:#0a0a0a;z-index:90;flex-direction:column}
+.chatHeader{max-width:1200px;width:100%;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #222}
+.chatHeaderLogo{width:42px;height:42px;border-radius:50%;object-fit:contain;background:#fff;padding:6px;border:1px solid #eee}
+.chatBody{max-width:1200px;width:100%;margin:0 auto;flex:1;overflow-y:auto;padding:18px 20px;font-size:15px;line-height:1.8;color:#fff}
+.chatFooter{border-top:1px solid #222}.chatFooterInner{max-width:1200px;margin:0 auto;padding:14px 20px}
+.chatFooter textarea{width:100%;height:80px;border:1px solid #333;border-radius:12px;padding:12px;font-size:15px;outline:none;resize:none;background:#111;color:#fff}
+.askBtn{width:100%;margin-top:10px;padding:15px;border:none;border-radius:12px;background:#6d28d9;color:#fff;font-size:18px;font-weight:800;cursor:pointer}.askBtn:disabled{background:#333}
+.user-msg{background:#1a1a1a;padding:12px 14px;border-radius:12px;margin:14px 0 6px 0;white-space:pre-wrap;color:#fff;border:1px solid #222}
+.prompt-box{background:#111827;color:#f9fafb;border-radius:14px;overflow:hidden;margin:6px 0 18px 0;border:1px solid #333}
+.prompt-box-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#1f2937;border-bottom:1px solid #333}
+.prompt-box-head b{font-size:13px;letter-spacing:.3px}
+.prompt-box-head button{background:#6d28d9;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
+.prompt-box-head button:active{transform:scale(.96)}
+.prompt-code{padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.7;min-height:40px}
+.thinking{display:flex;align-items:center;gap:8px;padding:6px 0}
+.thinking span{width:8px;height:8px;background:#a78bfa;border-radius:50%;opacity:.3;animation:think 1.2s ease-in-out infinite}
+.thinking span:nth-child(2){animation-delay:.2s}.thinking span:nth-child(3){animation-delay:.4s}
+.thinking i{font-style:normal;font-size:13px;color:#a78bfa;font-weight:700;margin-left:2px}
+@keyframes think{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.word{display:inline-block;will-change:opacity,transform;animation:wordIn .28s ease-out both}
+@keyframes wordIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.typing-cursor{display:inline-block;width:2px;height:15px;background:#a78bfa;margin-left:3px;vertical-align:-2px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div class="logo-area"><div class="logo-icon">P</div><div class="logo-text"><h1>Prompt<span>Guru</span></h1><p>Best Prompt For Every AI</p></div></div><div class="top-badge">PromptGuru PRIME 2026</div></header>
+<div class="grid" style="margin-top:20px"><div><h3 style="padding-bottom:10px;color:#fff">Select AI For Prompt</h3><div id="aiList"></div></div>
+<div><div class="info"><h3>How PromptGuru Works</h3><li>1. Select One AI Model</li><li>2. Chat Opens Directly In 1 Click</li><li>3. You Write In Simple Language</li><li>4. PromptGuru Creates Perfect Prompt For That AI Only</li><li>5. Copy With Copy Button</li><br><p style="font-size:13px;color:#999;line-height:1.6">You do not need to tell design, camera, lighting. PromptGuru will write best design itself.</p></div></div></div>
+<p style="text-align:center;color:#666;font-size:12px;padding:20px">PromptGuru - 2026</p></div>
+<div id="chatScreen"><div class="chatHeader"><img class="chatHeaderLogo" id="chatLogo"><div><b id="chatName" style="color:#fff"></b><p style="font-size:12px;color:#22c55e">Online</p></div><button onclick="closeChat()" style="margin-left:auto;padding:8px 14px;border:none;border-radius:8px;cursor:pointer;background:#222;color:#fff">Close</button></div><div class="chatBody" id="chatBody"></div><div class="chatFooter"><div class="chatFooterInner"><p style="color:#fff">Tell In Simple Language, What Do You Want To Create</p><textarea id="userInput" placeholder="Example: A cat running in rain..."></textarea><button class="askBtn" id="askBtn" onclick="askPrompt()">Ask Prompt</button></div></div></div>
+
+<script>
+// ------------------------------------------------------------------
+// Paste Your OpenRouter API Key Here
+var OPENROUTER_API_KEY = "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";
+
+// SINGLE MODEL ONLY - 1 Click = 1 Call, No Fallback, No Retry, No Double Call
+var SINGLE_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free";
+var selectedAI = null;
+var history = [];
+var isBusy = false;
+var shownLen = 0;
+var promptCache = {};
+var lastClickTime = 0;
+
+function renderWithWordAnimation(codeEl, text) {
+  if (text.length <= shownLen) return;
+  var newPart = text.slice(shownLen); shownLen = text.length;
+  var cursor = codeEl.querySelector('.typing-cursor'); if (cursor) cursor.remove();
+  var frag = document.createDocumentFragment(); var parts = newPart.split(/(\s+)/);
+  for (var i = 0; i < parts.length; i++) { if (parts[i] === "") continue; if (/^\s+$/.test(parts[i])) { frag.appendChild(document.createTextNode(parts[i])); } else { var s = document.createElement('span'); s.className = 'word'; s.textContent = parts[i]; frag.appendChild(s); } }
+  var c = document.createElement('span'); c.className = 'typing-cursor'; frag.appendChild(c); codeEl.appendChild(frag);
+}
+
+var ALL_AIS = [
+{name:"ChatGPT",logo:"https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",fb:"https://logo.clearbit.com/openai.com",fb2:"https://cdn.simpleicons.org/openai",desc:"Best for text, coding, story"},
+{name:"Gemini",logo:"https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg",fb:"https://logo.clearbit.com/gemini.google.com",fb2:"https://cdn.simpleicons.org/googlegemini",desc:"Best for image + video"},
+{name:"Claude",logo:"https://logo.clearbit.com/claude.ai",fb:"https://cdn.simpleicons.org/claude",fb2:"https://www.google.com/s2/favicons?domain=claude.ai&sz=128",desc:"Best for long writing"},
+{name:"Midjourney",logo:"https://logo.clearbit.com/midjourney.com",fb:"https://cdn.simpleicons.org/midjourney",fb2:"https://www.google.com/s2/favicons?domain=midjourney.com&sz=128",desc:"Best for AI Image"},
+{name:"Sora",logo:"https://logo.clearbit.com/openai.com",fb:"https://cdn.simpleicons.org/openai",fb2:"https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",desc:"Best for AI Video"},
+{name:"Veo 3",logo:"https://logo.clearbit.com/google.com",fb:"https://cdn.simpleicons.org/google",fb2:"https://www.google.com/s2/favicons?domain=google.com&sz=128",desc:"Best for 8K Video + Sound"},
+{name:"Runway Gen-4",logo:"https://logo.clearbit.com/runwayml.com",fb:"https://cdn.simpleicons.org/runway",fb2:"https://www.google.com/s2/favicons?domain=runwayml.com&sz=128",desc:"Best for motion video"},
+{name:"Leonardo AI",logo:"https://logo.clearbit.com/leonardo.ai",fb:"https://cdn.simpleicons.org/leonardo",fb2:"https://www.google.com/s2/favicons?domain=leonardo.ai&sz=128",desc:"Best for PhotoReal Image"},
+{name:"Meta AI",logo:"https://upload.wikimedia.org/wikipedia/commons/a/ab/Meta-Logo.png",fb:"https://logo.clearbit.com/meta.com",fb2:"https://cdn.simpleicons.org/meta",desc:"Best for social + image"},
+{name:"Grok",logo:"https://logo.clearbit.com/x.com",fb:"https://cdn.simpleicons.org/x",fb2:"https://www.google.com/s2/favicons?domain=x.com&sz=128",desc:"Best for real-time + funny"},
+{name:"DeepSeek",logo:"https://logo.clearbit.com/deepseek.com",fb:"https://cdn.simpleicons.org/deepseek",fb2:"https://www.google.com/s2/favicons?domain=deepseek.com&sz=128",desc:"Best for coding + logic"},
+{name:"Perplexity",logo:"https://logo.clearbit.com/perplexity.ai",fb:"https://cdn.simpleicons.org/perplexity",fb2:"https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128",desc:"Best for search + research"}
+];
+var listEl = document.getElementById('aiList');
+ALL_AIS.forEach(function(ai){
+  var d = document.createElement('div'); d.className = 'ai-row';
+  d.innerHTML = '<img class="ai-logo" src="' + ai.logo + '" data-fb="' + ai.fb + '" data-fb2="' + ai.fb2 + '" loading="eager" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=\'\';}else if(this.dataset.fb2){this.src=this.dataset.fb2;this.dataset.fb2=\'\';}"><div><h4>' + ai.name + '</h4><p>' + ai.desc + '</p></div><span style="margin-left:auto;color:#999">></span>';
+  d.onclick = function(){ selectAI(ai); };
+  listEl.appendChild(d);
+});
+
+// 1 CLICK - সঙ্গে সঙ্গে Chat খুলবে, আগে থেকে কিছু লেখা থাকবে না
+function selectAI(ai) {
+  if (isBusy) return;
+  selectedAI = ai; history = [];
+  document.getElementById('chatBody').innerHTML = "";
+  document.getElementById('userInput').value = "";
+  if (!OPENROUTER_API_KEY || OPENROUTER_API_KEY === "Paste Your OpenRouter API Key" || OPENROUTER_API_KEY.length < 10) { alert("API Error: KEY বসানো হয়নি!\nকোডের ভেতরে 'Paste Your OpenRouter API Key Here' লেখা জায়গায় তোমার KEY টা বসাও"); return; }
+  openChat(ai);
+}
+function openChat(ai) {
+  document.getElementById('chatScreen').style.display = 'flex';
+  document.getElementById('chatLogo').src = ai.logo;
+  document.getElementById('chatName').innerText = "PromptGuru - " + ai.name;
+  document.getElementById('chatBody').innerHTML = "";
+  document.getElementById('userInput').value = "";
+}
+async function askPrompt() {
+  var userText = document.getElementById('userInput').value.trim();
+  if (!userText) { alert("Please write in simple language what you want to create"); return; }
+  if (!selectedAI) return;
+  if (isBusy) { alert("একটু অপেক্ষা করো, আগেরটা শেষ হতে দাও।"); return; }
+
+  // USER বার বার টিপলেও CODE-এর দিক থেকে জ্যাম হবে না - 2 সেকেন্ডের ভেতরে 2য় ক্লিক Block
+  var now = Date.now();
+  if (now - lastClickTime < 2000) { alert("খুব তাড়াতাড়ি টিপছো বাবু, 2 সেকেন্ড পরে আবার টিপো।"); return; }
+  lastClickTime = now;
+
+  var cacheKey = selectedAI.name + "||" + userText.toLowerCase();
+  if(promptCache[cacheKey]){
+    var chatBodyCache = document.getElementById('chatBody');
+    var wrapCache = document.createElement('div');
+    wrapCache.innerHTML = '<div class="user-msg"><b>You:</b> ' + userText.replace(/</g,"&lt;") + '</div><div class="prompt-box"><div class="prompt-box-head"><b>✨ PromptGuru Prompt - Copy Ready</b><button onclick="copyThisPrompt(this)">Copy Prompt</button></div><div class="prompt-code">'+promptCache[cacheKey]+'</div></div>';
+    chatBodyCache.appendChild(wrapCache); chatBodyCache.scrollTop = chatBodyCache.scrollHeight;
+    document.getElementById('userInput').value = ""; return;
+  }
+  isBusy = true;
+  document.getElementById('askBtn').disabled = true;
+  var chatBody = document.getElementById('chatBody');
+  var myMsgId = "msg-" + Date.now();
+  var codeId = "code-" + Date.now();
+  shownLen = 0;
+  var wrap = document.createElement('div');
+  wrap.innerHTML = '<div class="user-msg"><b>You:</b> ' + userText.replace(/</g,"&lt;") + '</div><div class="prompt-box" id="' + myMsgId + '"><div class="prompt-box-head"><b>✨ PromptGuru Prompt - Copy Ready</b><button onclick="copyThisPrompt(this)">Copy Prompt</button></div><div class="prompt-code" id="' + codeId + '"><div class="thinking"><span></span><span></span><span></span><i>PromptGuru is thinking...</i></div></div></div>';
+  chatBody.appendChild(wrap); chatBody.scrollTop = chatBody.scrollHeight;
+
+  // SYSTEM PROMPT - User যে Model Select করবে, সেই Model-এর জন্য Specific Prompt বানাবে
+  var MASTER = "You are PromptGuru. You are NOT ChatGPT, NOT Gemini. You are built ONLY for PROMPT GENERATION. TARGET AI: " + selectedAI.name + ". RULES: User writes simple language. User will NOT tell design. YOU decide BEST design, BEST style, BEST camera, BEST lighting, BEST colors. You MUST write prompt EXACTLY in the way " + selectedAI.name + " understands 100%. If TARGET AI is Midjourney, use Midjourney style with --ar --v --style parameters. If TARGET AI is Sora / Veo 3 / Runway, use video prompt style with camera movement, duration, sound, lighting. If TARGET AI is ChatGPT / Claude / Gemini / DeepSeek / Grok / Perplexity / Meta AI, use detailed text prompt style. If TARGET AI is Leonardo AI, use PhotoReal style. CRITICAL OUTPUT RULE: Output ONLY the final Positive Prompt text. DO NOT repeat user instruction, DO NOT add 'Here is your prompt', DO NOT add explanation, DO NOT add Negative Prompt. Output must be ONLY the prompt, clean, copy-ready, so it can go directly inside a code box. NEVER mention negative, blurry, low quality, distorted.";
+
+  var fullMessages = [{ role: "system", content: MASTER }].concat(history).concat([{ role: "user", content: userText }]);
+
+  // *** 100% SINGLE CALL - এখানে শুধু 1 বার fetch হবে, আর কোথাও 2য় fetch নেই ***
+  try {
+    var controller = new AbortController();
+    var timeoutId = setTimeout(function(){ controller.abort(); }, 45000);
+    var res = await fetch("https://openrouter.ai/api/v1/chat/completions", { method: "POST", headers: { "Authorization": "Bearer " + OPENROUTER_API_KEY, "Content-Type": "application/json", "HTTP-Referer": window.location.href, "X-Title": "PromptGuru" }, body: JSON.stringify({ model: SINGLE_MODEL, messages: fullMessages, max_tokens: 1500 }), signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    // CODE DECIDE করবে - Server-এ জ্যাম আছে কিনা
+    if (res.status === 429) {
+      var elJam = document.getElementById(myMsgId); if (elJam) elJam.remove();
+      alert("Server-এ জ্যাম আছে বাবু!\n\nOpenRouter Server এখন ব্যস্ত। Code থেকে 1টাই Call গেছে, Double Call যায়নি।\n\n1 মিনিট অপেক্ষা করে আবার চেষ্টা করো।");
+      document.getElementById('userInput').value = "";
+      document.getElementById('askBtn').disabled = false;
+      isBusy = false;
+      return;
+    }
+    if (res.status === 401) {
+      var el401 = document.getElementById(myMsgId); if (el401) el401.remove();
+      alert("Fail - API KEY ভুল।\nOpenRouter থেকে নতুন KEY নিয়ে বসাও।");
+      document.getElementById('userInput').value = "";
+      document.getElementById('askBtn').disabled = false;
+      isBusy = false;
+      return;
+    }
+    if (!res.ok) {
+      var elFail = document.getElementById(myMsgId); if (elFail) elFail.remove();
+      alert("Fail হয়ে গেছে বাবু।\n\nServer-এ জ্যাম নেই, কিন্তু Request টা Fail করেছে। Status: " + res.status + "\nআবার চেষ্টা করো।");
+      document.getElementById('userInput').value = "";
+      document.getElementById('askBtn').disabled = false;
+      isBusy = false;
+      return;
+    }
+
+    var data = await res.json().catch(function(){ return {}; });
+    var outText = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!outText) {
+      var elEmpty = document.getElementById(myMsgId); if (elEmpty) elEmpty.remove();
+      alert("Fail হয়ে গেছে - Server খালি উত্তর দিয়েছে। আবার চেষ্টা করো।");
+      document.getElementById('userInput').value = "";
+      document.getElementById('askBtn').disabled = false;
+      isBusy = false;
+      return;
+    }
+
+    promptCache[cacheKey] = outText;
+    var el2 = document.getElementById(codeId);
+    if (el2) { el2.innerHTML = ""; renderWithWordAnimation(el2, outText); var cur2 = el2.querySelector('.typing-cursor'); if (cur2) cur2.remove(); }
+    history.push({ role: 'user', content: userText }); history.push({ role: 'assistant', content: outText });
+
+  } catch (e) {
+    // Catch-এ আর কোনো 2য় Call নেই - শুধু Fail দেখাবে
+    var elCatch = document.getElementById(myMsgId); if (elCatch) elCatch.remove();
+    if (e.name === "AbortError") { alert("Fail - Server উত্তর দিতে অনেক দেরি করছে। 1 মিনিট পরে আবার চেষ্টা করো।"); }
+    else { alert("Fail হয়ে গেছে বাবু:\n\n" + e.message); }
+  }
+
+  document.getElementById('userInput').value = "";
+  document.getElementById('askBtn').disabled = false;
+  isBusy = false;
+}
+function copyThisPrompt(btn){
+  var box = btn.closest('.prompt-box'); var code = box.querySelector('.prompt-code'); var txt = code ? code.innerText : ""; txt = txt.replace("PromptGuru is thinking...","").trim(); if(!txt){ alert("এখনো Prompt তৈরি হয়নি বাবু"); return; }
+  navigator.clipboard.writeText(txt).then(function(){ btn.innerText = "Copied ✓"; setTimeout(function(){ btn.innerText = "Copy Prompt"; }, 1500); });
+}
+function closeChat(){ document.getElementById('chatScreen').style.display = 'none'; document.getElementById('chatBody').innerHTML = ""; history = []; }
+</script>
+</body>
+</html>
